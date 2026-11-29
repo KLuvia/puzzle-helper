@@ -16,7 +16,7 @@
 | 部分 | 作用 |
 |---|---|
 | `SKILL.md` | 工作流与硬规则，Agent 加载后据此行事 |
-| `references/` | 四份分层参考：定位法、51 种手法识别表、案例库、方法论 |
+| `references/` | 四份分层参考：定位法、69 种手法识别表、案例库、方法论 |
 | `scripts/puzzle_tool.py` | 15 个子命令的本地工具箱，纯标准库，可直接跑 |
 
 装上之后，当你说"这串字符是什么意思""帮我解开这关""这个网页藏着什么"，它会自动接管。
@@ -113,6 +113,7 @@ python scripts/puzzle_tool.py detect ".... . .-.. .-.. ---"
 | `freq "..."` | 频率分析与 IOC，判断单表还是多表 |
 | `a1z26 "..."` | 数字 1–26 转字母 |
 | `grid "..." --cols N` | 排成网格并逐列读 |
+| `urlvar <域名/链接> <答案>` | 生成候选 URL 变体（大小写 / 尾斜杠 / 扩展名 / 替换或追加） |
 | `xor "A" "B"` | 两串异或（Arcaea 式多层密钥骨架） |
 | `brutexor -f file` | 单字节 XOR 爆破 |
 | `meta file.png` | 文件体检：magic 偏移（找 polyglot）、zlib 流、strings、EXIF |
@@ -152,7 +153,7 @@ puzzle-helper/
 ├── SKILL.md                 # Skill 主入口：工作流、硬规则、脚本速查
 ├── references/
 │   ├── layers.md            # 七层定位法 + 60 秒决策树 + 每层检查清单
-│   ├── ciphers.md           # 51 种手法：识别特征 / 怎么解 / 什么坑
+│   ├── ciphers.md           # 69 种手法：识别特征 / 怎么解 / 什么坑
 │   ├── cases.md             # 56 案例统计 + 5 条经典链条 + 完整索引
 │   └── methodology.md       # 14 条方法论 + 提示分层 + 回答规范
 ├── scripts/

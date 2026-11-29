@@ -188,8 +188,13 @@ PV 角标 SIG:MIRAGE CH -7 → 凯撒(−7/−3)
 |---|---|---|---|---|
 | 出发去落雪镇 ARG | 2026 | 独立（兽人视觉小说 + ARG） | URL 片段替换（`19890204`→`home`）、遮挡物位移、方位编码、数量→字母、大写词隐写、Base64、用户名彩蛋 | 9k9k 复盘帖，2026-11 |
 | 晨星社区 | 2026 | 独立网页 / 伪网站考古 | 伪论坛 + 邮件 + 历史记录、有效模块按文件头连链、存档系统 | 谜页集，2026-11 |
+| Crouton24.net | 2026 | 独立网页（浏览器 ARG） | 高亮显字、hover 补字母、"按摆放顺序"读出、元素之间取信息、点击计数→眼睛数量、移动端眼球追踪与缩放检测、拒绝权限删方块（耗尽即跳站）、WebGL 3D + 摄像头眨眼驱动、兄弟站网络（crouton10/22/24）、devtools 注释、日课术语（Nocturn/Lauds）+ 星座（Corvus） | r/ARG Trailhead，2026-11-29 |
+| fatherchristmasiswatchingyou.com | 2026 | 商业向预热（线下海报 + 网站） | 商场海报 QR + 密码直接印在海报上、URL 大小写敏感（`/REST` 404 / `/rest` 200）、角色邮箱自动应答、"死商场"选址叙事 | r/ARG Trailhead，2026-11-28 |
+| PROJECT NIGHTGLASS | 2026 | 原创 / 档案体（found footage） | 零密码学：用飞行记录的时间算术矛盾做谜面（回收 03:51 − 时长 1:14:33 = 起飞 02:36，但计划 04:20、雷达 04:37）、手写批注当 hint | r/ARG，2026-11-29 |
+| SocratesBSD | 2026 | 原创网页 / 复古终端 | 1988 年 BBS 终端扮演、纯文本界面交互 | r/ARG，2026-11-26 |
+| Perplex City | 2005–2026 | 商业大型 ARG（集换式卡牌 + 线下） | 238 张实体卡各含一题，17 年后最后一张（黎曼猜想）由 AI 解出——TCG 型 ARG 的收束样本 | r/ARG，2026-11-27 |
 
-**站点状态备忘**：`unfiction.com` 论坛最后活跃在 2017 年 7 月，已是历史档案而非情报源；`nightmind.info` 改版为 JS 驱动的索引页；`gamedetectives.org` 会拦截自动化抓取。做周报时这三处不要当成"本周无更新"。
+**站点状态备忘**：`unfiction.com` 论坛最后活跃在 2017 年 7 月，已是历史档案而非情报源；`nightmind.info` 改版为 JS 驱动的索引页；Game Detectives 的正确域名是 **`wiki.gamedetectives.net`**（`.org` 是错的），其 Recent Changes 走 `api.php?action=query&list=recentchanges&format=json` 最稳，但近半年基本只有垃圾页；Reddit 三版可用 Redlib 镜像（如 `redlib.catsarch.com`）绕过拦截，`/r/<sub>/top/?t=week` 直接可用。
 
 ---
 

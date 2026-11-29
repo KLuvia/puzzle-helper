@@ -813,7 +813,64 @@ def build_parser():
     sp.add_argument("-o", "--out", default="recon.png")
     sp.add_argument("--radius", type=int, default=30)
 
+    sp = add("urlvar", cmd_urlvar, "生成候选 URL 变体（大小写/尾斜杠/扩展名/替换或追加）",
+             with_file=False)
+    sp.add_argument("base", help="原链接或域名，如 https://site.com/a/b 或 site.com")
+    sp.add_argument("answer", help="解出的答案字符串")
+    sp.add_argument("--mode", default="both", choices=["replace", "append", "both"],
+                    help="replace=替换最后一段，append=追加一段，both=都生成")
+    sp.add_argument("--no-ext", action="store_true", help="不生成扩展名变体")
+
     return p
+
+
+def cmd_urlvar(args):
+    """拼 URL 时最容易漏的三件事：大小写、尾斜杠、扩展名。这里一次性列全。"""
+    from urllib.parse import urlsplit, urlunsplit
+
+    base = args.base.strip()
+    if "://" not in base:
+        base = "https://" + base
+    parts = urlsplit(base)
+    root = f"{parts.scheme}://{parts.netloc}"
+    segs = [s for s in parts.path.split("/") if s]
+    ans = args.answer.strip().strip("/")
+
+    def variants_word(w):
+        out = [w, w.lower(), w.upper(), w.capitalize(), w.title()]
+        return list(dict.fromkeys(out))
+
+    def forms(path):
+        res = []
+        exts = [""] if args.no_ext else ["", ".html", ".htm", ".php", ".txt", ".json"]
+        for e in exts:
+            res.append(path + e)
+            res.append(path + e + "/")
+        return res
+
+    cands = []
+    paths = []
+    if args.mode in ("replace", "both"):
+        if segs:
+            paths.append(segs[:-1])
+        else:
+            paths.append([])
+    if args.mode in ("append", "both"):
+        paths.append(segs)
+
+    for head in paths:
+        for w in variants_word(ans):
+            p = "/" + "/".join(head + [w]) if (head + [w]) else "/"
+            cands.extend(root + f for f in forms(p))
+
+    cands = list(dict.fromkeys(cands))
+    if args.json:
+        print(json.dumps({"base": base, "answer": ans, "count": len(cands),
+                          "urls": cands}, ensure_ascii=False, indent=2))
+        return
+    print(f"# {len(cands)} 个候选，从最可能的开始试（404 = 这条不对，200/302 = 进关）")
+    for u in cands:
+        print(u)
 
 
 def cmd_a1z26(args):
