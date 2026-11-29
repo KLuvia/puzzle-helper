@@ -1,0 +1,22 @@
+# WorkBuddy / 本地环境
+.workbuddy/
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 构建产物
+dist/
+*.zip
+
+# 系统
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 编辑器
+.vscode/
+.idea/
