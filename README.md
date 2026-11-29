@@ -67,18 +67,24 @@ L6 密码学      10  17.9%  ████████
 
 ## 快速开始
 
+> `main` 分支只有这份 README，**先切到最新的 `ver*` 分支**再装。
+
 ### 方式一：直接安装到 WorkBuddy（推荐）
 
 ```bash
 git clone git@github.com:KLuvia/puzzle-helper.git
-cp -r puzzle-helper ~/.workbuddy/skills/
+cd puzzle-helper
+git checkout $(git ls-remote --heads origin 'refs/heads/ver*' | sed 's#.*refs/heads/##' | sort | tail -1)
+cp -r . ~/.workbuddy/skills/puzzle-helper
 ```
 
-Windows：
+Windows（Git Bash 同样可用；PowerShell 把最后一行换成 `Copy-Item -Recurse * "$env:USERPROFILE\.workbuddy\skills\puzzle-helper"`）：
 
-```powershell
+```bash
 git clone git@github.com:KLuvia/puzzle-helper.git
-Copy-Item -Recurse puzzle-helper "$env:USERPROFILE\.workbuddy\skills\"
+cd puzzle-helper
+git checkout ver20261129        # 换成当前最新分支
+cp -r . ~/.workbuddy/skills/puzzle-helper
 ```
 
 重启会话后，`SKILL.md` 里的 description 会自动匹配解谜类请求。
@@ -90,6 +96,7 @@ Copy-Item -Recurse puzzle-helper "$env:USERPROFILE\.workbuddy\skills\"
 ```bash
 git clone git@github.com:KLuvia/puzzle-helper.git
 cd puzzle-helper
+git checkout ver20261129        # 换成当前最新分支
 python scripts/puzzle_tool.py detect ".... . .-.. .-.. ---"
 ```
 
@@ -148,29 +155,35 @@ $ python scripts/puzzle_tool.py detect "PSZLMYQEBJARTFCHNUGVKDOXIW"
 
 ## 目录结构
 
+> `main` 分支只放这份 README。**所有 skill 文件与每周周报都在 `ver+yyyymmdd` 分支里**，切过去才能看到完整内容。
+
 ```
-puzzle-helper/
+puzzle-helper/            （ver* 分支）
+├── yyyy-mm-dd-weekly.md    # ⬅ 本周解谜大事记，就在根目录
 ├── SKILL.md                 # Skill 主入口：工作流、硬规则、脚本速查
 ├── references/
 │   ├── layers.md            # 七层定位法 + 60 秒决策树 + 每层检查清单
 │   ├── ciphers.md           # 69 种手法：识别特征 / 怎么解 / 什么坑
 │   ├── cases.md             # 56 案例统计 + 5 条经典链条 + 完整索引
-│   └── methodology.md       # 14 条方法论 + 提示分层 + 回答规范
+│   └── methodology.md       # 方法论 + 提示分层 + 回答规范
 ├── scripts/
 │   └── puzzle_tool.py       # 本地工具箱（纯标准库）
-├── docs/
-│   ├── ARG解谜算法与思路手册.md      # 以 Phigros 第九章为主线的技法拆解
-│   ├── ARG解谜实录研究_56案例.md     # 量化研究报告
-│   ├── arg_records.tsv              # 56 条结构化样本
-│   └── stats.py                     # 统计脚本（可复跑）
-└── reports/                 # 每周自动生成的解谜周报
+└── docs/
+    ├── ARG解谜算法与思路手册.md      # 以 Phigros 第九章为主线的技法拆解
+    ├── ARG解谜实录研究_56案例.md     # 量化研究报告
+    ├── arg_records.tsv              # 56 条结构化样本
+    └── stats.py                     # 统计脚本（可复跑）
 ```
 
 ---
 
-## 每周自动周报
+## 每周解谜大事记
 
-仓库带一套自动化的信息采集流程：**每周日 14:00** 扫描下列站点过去七天的更新，汇总成周报，提取新手法回补进 `references/`，并以 `ver+yyyymmdd` 分支推送。
+这个 skill 会**自我学习、升级，每周一次更新**——每周日 14:00 扫描下列站点的过去七天更新，写成一份「解谜大事记」，同时把新手法回补进 skill 自身。
+
+**查看方式：每次更新都在一条独立分支上，周报就在那条分支的主目录下，文件名是 `yyyy-mm-dd-weekly.md`。**
+
+周报只讲解谜本身：哪个网站哪一天上了什么新谜题、值得复盘的是哪几个、本周出现了什么新手法。不写流水账，每条都带一句判断。
 
 | 站点 | 定位 |
 |---|---|
@@ -181,10 +194,10 @@ puzzle-helper/
 | [Just Hunt](https://justhunt.cn) | 中文 Puzzle Hunt |
 | [Unfiction](https://unfiction.com) | 英文 ARG 老牌论坛 |
 | [Night Mind Index](https://nightmind.info) | 分析型 ARG 索引 |
-| [Game Detectives Wiki](https://gamedetectives.org) | 结构化 ARG 数据库 |
+| [Game Detectives Wiki](https://wiki.gamedetectives.net) | 结构化 ARG 数据库 |
 | [r/ARG](https://reddit.com/r/ARG) · [r/UnresolvedMysteries](https://reddit.com/r/UnresolvedMysteries) · [r/puzzles](https://reddit.com/r/puzzles) | 社群一线情报 |
 
-历史周报在 [`reports/`](reports/) 下，按 `YYYY-MM-DD-weekly.md` 命名。
+分支命名 `ver+yyyymmdd`，例：`ver20261129` → 里面就有 `2026-11-29-weekly.md`。
 
 ---
 
