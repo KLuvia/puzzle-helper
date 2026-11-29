@@ -180,7 +180,20 @@ PV 角标 SIG:MIRAGE CH -7 → 凯撒(−7/−3)
 
 ---
 
-## 七、参考来源
+## 七、增量案例（周报累积，未计入上表统计）
+
+上表的 56 条是固定的研究样本，不随周报增补（避免统计口径漂移）。周报里发现的新案例记在这里。
+
+| 作品 | 年 | 类型 | 核心技法 | 来源 |
+|---|---|---|---|---|
+| 出发去落雪镇 ARG | 2026 | 独立（兽人视觉小说 + ARG） | URL 片段替换（`19890204`→`home`）、遮挡物位移、方位编码、数量→字母、大写词隐写、Base64、用户名彩蛋 | 9k9k 复盘帖，2026-11 |
+| 晨星社区 | 2026 | 独立网页 / 伪网站考古 | 伪论坛 + 邮件 + 历史记录、有效模块按文件头连链、存档系统 | 谜页集，2026-11 |
+
+**站点状态备忘**：`unfiction.com` 论坛最后活跃在 2017 年 7 月，已是历史档案而非情报源；`nightmind.info` 改版为 JS 驱动的索引页；`gamedetectives.org` 会拦截自动化抓取。做周报时这三处不要当成"本周无更新"。
+
+---
+
+## 八、参考来源
 
 - Phigros：`github.com/Michaelwucoc/phi9`（NOTES.md 技术复现）、`github.com/LyCecilion/Phigros_Chapter_9_ARG`、林泊百科 `wiki.pigeon-games.com`
 - 明日方舟：`prts.wiki`、`arknights.wiki.gg/wiki/Arknights_ARG_1`

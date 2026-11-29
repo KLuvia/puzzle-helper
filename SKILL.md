@@ -131,4 +131,8 @@ python <skill_dir>/scripts/puzzle_tool.py detect -f suspicious.txt
 - **Meta**：元谜题，必须用同一轮若干小题的答案才能解。
 - **Puzzle Hunt**：多轮次、团队竞速的解谜赛事（MIT Mystery Hunt、P&KU）。
 - **TINAG**：This Is Not A Game，ARG 行规——不承认自己是游戏。
+- **Red Herring**：红鲱鱼，出题人故意放出的误导线索。判断真假线索是 ARG 的日常工作。
+- **Curtain**：帷幕，玩家与 Puppetmaster 之间的界限；也引申为"现实与虚拟的界限"。
+- **Meltdown**：烂尾，因不可控因素被迫中止、甚至没有结尾。
+- **AutoPlay**：依赖脚本自动检查页面更新。国内常说的"挂机盯更新"就是它。
 - **Polyglot**：一个文件同时是两种格式（如一张 PNG 里塞另一张 PNG）。
