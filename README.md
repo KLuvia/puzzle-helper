@@ -1,6 +1,9 @@
+# 写在最前面：
+`main` 分支只有一份初版 README，更新的版本都在其他分支里。使用时**先切到最新的 `ver*` 分支**再装。
+
 # puzzle-helper
 
-> 一个吃透了 56 条真实 ARG / 解谜案例的解谜助手 Skill。给它一段看不懂的字符串、一张可疑的图、一个卡住的网页谜题，它不会只告诉你"这是 XX 密码"，而是给出**下一步该做什么**。
+> 这是一个解谜助手 Skill，吃透了真实ARG等类型解谜案例。初版上线时拥有 56 条全网解密案例总结的经验，此后会每周定时更新，以当周全球解密社区更新的案例作为学习样本，将更新的版本放在新的branch里面，并附带一份当周解谜社区大事周报，不断更新迭代。给它一段看不懂的字符串、一张可疑的图、一个卡住的网页谜题，它不仅会告诉你"这是 XX 密码"，而且会给出**下一步该做什么**的建议。
 
 ![Python](https://img.shields.io/badge/python-3.8%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
@@ -11,7 +14,7 @@
 
 ## 这是什么
 
-`puzzle-helper` 是一个可安装的 Agent Skill，覆盖 **ARG / 预热解谜 / Puzzle Hunt / CTF 密码题 / 隐写分析**。它由三部分组成：
+`puzzle-helper` 是一个可安装的 Agent Skill，旨在帮助用户进行解谜，同时可以提供思路；覆盖 **ARG / 预热解谜 / Puzzle Hunt / CTF 密码题 / 隐写分析**等解谜类型。它由三部分组成：
 
 | 部分 | 作用 |
 |---|---|
@@ -19,15 +22,13 @@
 | `references/` | 四份分层参考：定位法、69 种手法识别表、案例库、方法论 |
 | `scripts/puzzle_tool.py` | 15 个子命令的本地工具箱，纯标准库，可直接跑 |
 
-装上之后，当你说"这串字符是什么意思""帮我解开这关""这个网页藏着什么"，它会自动接管。
+触发条件：类似"这串字符是什么意思""帮我解开这关""这个网页藏着什么"这样隐含解谜需求的语句，会自动激活这个skill。
 
 ---
 
-## 它和别的解谜工具不一样在哪
+## 作为解谜工具的先进性
 
-大多数解谜资源是**算法手册**：给你一张凯撒密码表，让你自己去对。但真实的解谜现场不是这样。
-
-我们对 56 条公开实录（1981–2026，含 Cicada 3301、Phigros 第九章、明日方舟 PV4、锈湖、Arcaea 7.0、P&KU、2009 贴吧五层密码等）做了结构化编码与频次统计，结果和直觉相反：
+我们对 56 条公开实录（1981–2026，含 Cicada 3301、Phigros 第九章、明日方舟 PV4、锈湖、Arcaea 7.0、P&KU、2009 贴吧五层密码等）做了结构化编码与频次统计：
 
 ```
 L5 现实/界面   49  87.5%  ███████████████████████████████████████████
@@ -69,7 +70,7 @@ L6 密码学      10  17.9%  ████████
 
 > `main` 分支只有这份 README，**先切到最新的 `ver*` 分支**再装。
 
-### 方式一：直接安装到 WorkBuddy（推荐）
+### 由于本skill由WorkBuddy辅助完成，于是支持原生直接安装到 WorkBuddy：
 
 ```bash
 git clone git@github.com:KLuvia/puzzle-helper.git
@@ -78,6 +79,7 @@ git checkout $(git ls-remote --heads origin 'refs/heads/ver*' | sed 's#.*refs/he
 cp -r . ~/.workbuddy/skills/puzzle-helper
 ```
 
+更适用的Windows版本安装：
 Windows（Git Bash 同样可用；PowerShell 把最后一行换成 `Copy-Item -Recurse * "$env:USERPROFILE\.workbuddy\skills\puzzle-helper"`）：
 
 ```bash
