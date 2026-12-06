@@ -245,3 +245,7 @@ puzzle-helper/            （ver* 分支）
 - 锈湖：[The White Door ARG 复盘](https://llunch4w.github.io/2021/06/08/WhiteDoor)、Steam 社区攻略
 - 2009 贴吧五层密码：新浪 / 大众日报报道及原帖截图
 - P&KU：[Puzzle and Key Universe](https://puzzle-and-key-universe.gitbook.io)
+
+---
+
+**2026-12-06 更新**：第 2 期《解谜大事记》与手法表扩充（74 条）已放到 `ver20261206` 分支——本周中文网页解谜集中上新，VIVANT 开到第 5 任务，CMU Meow Hunt 收官。
