@@ -1,6 +1,6 @@
 ---
 name: puzzle-helper
-description: 解谜与密码分析助手，覆盖 ARG / 预热解谜 / Puzzle Hunt / CTF 密码题 / 隐写分析。当用户给出一段看不懂的字符串、一张可疑图片、一段音频、一个网页谜题、一个游戏内彩蛋或隐藏关卡，或直接询问某段密码/编码怎么解、某个 ARG 是怎么设计的、想自己出一道谜题时使用。也适用于"这串字符是什么""这个网址 /next 是什么意思""帮我解开这关"这类没有明确术语但本质是解谜的请求。提供七层定位法、69 种手法识别表、56 条真实案例经验、可直接运行的解码脚本。
+description: 解谜与密码分析助手，覆盖 ARG / 预热解谜 / Puzzle Hunt / CTF 密码题 / 隐写分析。当用户给出一段看不懂的字符串、一张可疑图片、一段音频、一个网页谜题、一个游戏内彩蛋或隐藏关卡，或直接询问某段密码/编码怎么解、某个 ARG 是怎么设计的、想自己出一道谜题时使用。也适用于"这串字符是什么""这个网址 /next 是什么意思""帮我解开这关"这类没有明确术语但本质是解谜的请求。提供七层定位法、74 种手法识别表、56 条真实案例经验、可直接运行的解码脚本。
 agent_created: true
 ---
 
@@ -54,7 +54,7 @@ python <skill_dir>/scripts/puzzle_tool.py urlvar "https://site.com/a/19890204" h
 | 情况 | 读哪个文件 |
 |---|---|
 | 不知道该往哪想、卡住了 | `references/layers.md`（决策树 + 每层检查清单） |
-| 认出了大概类型，要具体解法 | `references/ciphers.md`（69 种手法的识别特征 / 解法 / 陷阱） |
+| 认出了大概类型，要具体解法 | `references/ciphers.md`（74 种手法的识别特征 / 解法 / 陷阱） |
 | 想找"有没有类似案例"、判断难度与套路 | `references/cases.md`（56 案例统计 + 5 条经典链条） |
 | 要教用户怎么解、怎么设计、怎么给提示 | `references/methodology.md`（方法论 + 提示分层 + 输出规范） |
 
@@ -99,6 +99,8 @@ python <skill_dir>/scripts/puzzle_tool.py urlvar "https://site.com/a/19890204" h
 | `xor "A" "B"` | 两串异或（Arcaea 式用法） |
 | `brutexor -f file` | 单字节 XOR 爆破 |
 | `meta file.png` | 文件体检：magic 偏移（找 polyglot）、zlib 流、strings、EXIF |
+| `urlvar <链接> <答案>` | 拼 URL 的候选变体（大小写 / 尾斜杠 / 扩展名 / 替换或追加） |
+| `snapshot site.com --year 1999` | 查 Wayback 历史快照——题面说「这页不存在 / 已删除」时先查时间维度 |
 | `fft img.png -o spec.png` | 图像频域对数幅度谱（需 `pip install numpy pillow`） |
 
 缺 numpy/Pillow 时脚本会打印安装命令而不是报错崩掉。若用户环境无法装包，改用在线工具：dcode.fr、CyberChef、StegSolve、Audacity。
@@ -142,3 +144,5 @@ python <skill_dir>/scripts/puzzle_tool.py urlvar "https://site.com/a/19890204" h
 - **Meltdown**：烂尾，因不可控因素被迫中止、甚至没有结尾。
 - **AutoPlay**：依赖脚本自动检查页面更新。国内常说的"挂机盯更新"就是它。
 - **Polyglot**：一个文件同时是两种格式（如一张 PNG 里塞另一张 PNG）。
+- **元口令（Meta Password）**：给社群准备的口令（`help`、`server`、`discord`、`admin`）。不是谜题，但常是仿终端页面的唯一入口，先试再说。
+- **公共知识（Common Knowledge）**：不只人人知道，而是人人知道「别人也知道」，且这层嵌套无限延伸。蓝眼睛 / 泥脸类归纳题的关键——公告往往没提供新事实，只补了这条链的头一环。

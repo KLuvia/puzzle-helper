@@ -19,8 +19,8 @@
 | 部分 | 作用 |
 |---|---|
 | `SKILL.md` | 工作流与硬规则，Agent 加载后据此行事 |
-| `references/` | 四份分层参考：定位法、69 种手法识别表、案例库、方法论 |
-| `scripts/puzzle_tool.py` | 15 个子命令的本地工具箱，纯标准库，可直接跑 |
+| `references/` | 四份分层参考：定位法、74 种手法识别表、案例库、方法论 |
+| `scripts/puzzle_tool.py` | 17 个子命令的本地工具箱，纯标准库，可直接跑 |
 
 触发条件：类似"这串字符是什么意思""帮我解开这关""这个网页藏着什么"这样隐含解谜需求的语句，会自动激活这个skill。
 
@@ -128,6 +128,7 @@ python scripts/puzzle_tool.py detect ".... . .-.. .-.. ---"
 | `meta file.png` | 文件体检：magic 偏移（找 polyglot）、zlib 流、strings、EXIF |
 | `fft img.png -o spec.png` | 图像频域对数幅度谱 |
 | `hide img.png -o recon.png` | 频域低通重建 |
+| `snapshot example.com --year 1999` | 查 Wayback 历史快照（题面说「这页不存在」时先去时间维度找） |
 
 所有子命令支持 `--json`（便于程序化处理）和 `-f FILE`（从文件读）。
 
@@ -165,7 +166,7 @@ puzzle-helper/            （ver* 分支）
 ├── SKILL.md                 # Skill 主入口：工作流、硬规则、脚本速查
 ├── references/
 │   ├── layers.md            # 七层定位法 + 60 秒决策树 + 每层检查清单
-│   ├── ciphers.md           # 69 种手法：识别特征 / 怎么解 / 什么坑
+│   ├── ciphers.md           # 74 种手法：识别特征 / 怎么解 / 什么坑
 │   ├── cases.md             # 56 案例统计 + 5 条经典链条 + 完整索引
 │   └── methodology.md       # 方法论 + 提示分层 + 回答规范
 ├── scripts/

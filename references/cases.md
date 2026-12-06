@@ -193,6 +193,13 @@ PV 角标 SIG:MIRAGE CH -7 → 凯撒(−7/−3)
 | PROJECT NIGHTGLASS | 2026 | 原创 / 档案体（found footage） | 零密码学：用飞行记录的时间算术矛盾做谜面（回收 03:51 − 时长 1:14:33 = 起飞 02:36，但计划 04:20、雷达 04:37）、手写批注当 hint | r/ARG，2026-11-29 |
 | SocratesBSD | 2026 | 原创网页 / 复古终端 | 1988 年 BBS 终端扮演、纯文本界面交互 | r/ARG，2026-11-26 |
 | Perplex City | 2005–2026 | 商业大型 ARG（集换式卡牌 + 线下） | 238 张实体卡各含一题，17 年后最后一张（黎曼猜想）由 AI 解出——TCG 型 ARG 的收束样本 | r/ARG，2026-11-27 |
+| 幸福一家人 | 2026 | 独立网页（操作系统模拟） | 群成员数异常（5 人却显示 7）、定时问候当埋点、公众号文章反白暗语、云相册「最近删除」与 EXIF、监控拾音、42 节点 + 3 结局 + 内置卡关提醒 | 谜页集，2026-12-05 |
+| 经多方核实，该地名不存在 | 2026 | 独立网页（档案考古） | 1999 年网页存档当主舞台、地名沿革与地图互相矛盾、晚报 → 旧页面 | 谜页集，2026-12-04 |
+| 灵泉密页 | 2026 | 独立网页（桌面解谜） | 开局只给「10 后 + 生日 1 月 11 日 + 灵泉人」三条线索推密码（生日/地名/用户名组合穷举） | 谜页集，2026-12-05 |
+| Wendy Lucho ARG | 2026 | 独立 / 多平台 | B-roll 视频里藏码、neocities 仿终端当枢纽、元口令 `Server` 直通 Discord、借 WWE Bray Wyatt 的视觉母题 | r/ARG，2026-12-04 |
+| Arcana Aeternum | 2026 | 原创 / 社媒铺量 | 三个 TikTok 账号同步「正式邀请」、统一时间锚（1/1 18:00 GMT）、视频内编码、金面具叠在转载的 3D 素材上、转 Telegram 转正 | r/ARG，2026-12-05 |
+| XIXMAS（ARGHouse） | 2026 | 社群赛事（Patreon 投放） | 12 题固定档期、先到先得实物奖、前 10 名限额 | r/ARG，2026-12-05 |
+| CMU Meow Hunt | 2026 | 赛事（团队 puzzle hunt） | 26 题 + 完赛制，103 队上榜，冠军 26 题全解 | puzzlehunt.club，2026-11-30 |
 
 **站点状态备忘**：`unfiction.com` 论坛最后活跃在 2017 年 7 月，已是历史档案而非情报源；`nightmind.info` 改版为 JS 驱动的索引页；Game Detectives 的正确域名是 **`wiki.gamedetectives.net`**（`.org` 是错的），其 Recent Changes 走 `api.php?action=query&list=recentchanges&format=json` 最稳，但近半年基本只有垃圾页；Reddit 三版可用 Redlib 镜像（如 `redlib.catsarch.com`）绕过拦截，`/r/<sub>/top/?t=week` 直接可用。
 

@@ -20,6 +20,7 @@ puzzle_tool.py -- puzzle-helper 的本地解谜工具箱
   python puzzle_tool.py grid "ABCDEFGHIJKLMNOP" --cols 4
   python puzzle_tool.py meta suspicious.png
   python puzzle_tool.py xor "wordA" "wordB"
+  python puzzle_tool.py snapshot site.com --year 1999
   python puzzle_tool.py fft blackhole.png -o spectrum.png
 
 所有子命令都支持 `-f FILE` 从文件读入，`--json` 输出结构化结果。
@@ -821,7 +822,84 @@ def build_parser():
                     help="replace=替换最后一段，append=追加一段，both=都生成")
     sp.add_argument("--no-ext", action="store_true", help="不生成扩展名变体")
 
+    sp = add("snapshot", cmd_snapshot,
+             "查网页历史快照（Wayback）：题面说「不存在/已删除」时先去时间维度找",
+             with_file=False)
+    sp.add_argument("url", help="要查的网址，可省略 https://")
+    sp.add_argument("--year", help="只看某一年，写 1999 或 1999-2003")
+    sp.add_argument("--limit", type=int, default=12)
+
     return p
+
+
+def cmd_snapshot(args):
+    """题面说「这页不存在 / 某年被删」时，别在现在的网站上死磕——去时间维度上找。
+
+    走 Wayback 的 CDX 接口，只列 statuscode=200 的快照，按时间升序。
+    需要联网；失败时给手查入口，不抛栈。
+    """
+    import urllib.error
+    import urllib.parse
+    import urllib.request
+
+    raw = args.url.strip()
+    url = raw if "://" in raw else "https://" + raw
+
+    params = {
+        "url": url,
+        "output": "json",
+        "filter": "statuscode:200",
+        "collapse": "digest",
+        "limit": str(max(1, args.limit)),
+        "fl": "timestamp,original,statuscode",
+    }
+    if args.year:
+        m = re.match(r"^(\d{4})(?:\s*[-–~]\s*(\d{4}))?$", str(args.year).strip())
+        if not m:
+            print("--year 只接受 1999 或 1999-2003 这种写法", file=sys.stderr)
+            sys.exit(2)
+        y1, y2 = m.group(1), m.group(2) or m.group(1)
+        params["from"] = y1 + "0101"
+        params["to"] = y2 + "1231"
+
+    query = "https://web.archive.org/cdx/search/cdx?" + urllib.parse.urlencode(params)
+    try:
+        req = urllib.request.Request(query, headers={"User-Agent": "puzzle-helper/1.0"})
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            rows = json.loads(resp.read().decode("utf-8", "replace") or "[]")
+    except Exception as e:  # 网络/限流/解析，一律降级为手查
+        msg = f"查询失败（{type(e).__name__}: {e}）"
+        if args.json:
+            print(json.dumps({"ok": False, "error": msg, "query": query}, ensure_ascii=False, indent=2))
+        else:
+            print(f"# {msg}")
+            print("# 这一步需要联网。手查：https://web.archive.org/web/*/" + url)
+            print("# 或直接把这条查询串粘到浏览器：")
+            print(query)
+        return
+
+    snaps = []
+    for row in rows[1:] if isinstance(rows, list) else []:
+        if len(row) < 3:
+            continue
+        ts, orig, code = row[0], row[1], row[2]
+        snaps.append({
+            "timestamp": ts,
+            "date": f"{ts[0:4]}-{ts[4:6]}-{ts[6:8]} {ts[8:10]}:{ts[10:12]}",
+            "status": code,
+            "url": f"https://web.archive.org/web/{ts}/{orig}",
+        })
+
+    if args.json:
+        print(json.dumps({"ok": True, "target": url, "count": len(snaps), "snapshots": snaps},
+                         ensure_ascii=False, indent=2))
+        return
+    if not snaps:
+        print("# 没有 200 状态的快照。放宽年份再试，或换 archive.today：https://archive.ph/newest/" + url)
+        return
+    print(f"# {len(snaps)} 个快照（时间升序，点开看当年的样子；对比不同年份 = 找「被改过」的地方）")
+    for s in snaps:
+        print(f"{s['date']}  {s['url']}")
 
 
 def cmd_urlvar(args):
