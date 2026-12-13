@@ -21,6 +21,7 @@ puzzle_tool.py -- puzzle-helper 的本地解谜工具箱
   python puzzle_tool.py meta suspicious.png
   python puzzle_tool.py xor "wordA" "wordB"
   python puzzle_tool.py snapshot site.com --year 1999
+  python puzzle_tool.py hashcheck "原文" --expect 3a7bd3e2
   python puzzle_tool.py fft blackhole.png -o spectrum.png
 
 所有子命令都支持 `-f FILE` 从文件读入，`--json` 输出结构化结果。
@@ -829,6 +830,13 @@ def build_parser():
     sp.add_argument("--year", help="只看某一年，写 1999 或 1999-2003")
     sp.add_argument("--limit", type=int, default=12)
 
+    sp = add("hashcheck", cmd_hashcheck,
+             "校验内容哈希承诺：先公布的 hash 是不是播出后这份原文的")
+    sp.add_argument("--expect", help="对方公布的那串哈希（hex 或 base64，可只给前几位）")
+    sp.add_argument("--algo", default=None,
+                    choices=["md5", "sha1", "sha256", "sha512"],
+                    help="只算某一种（默认四种都算）")
+
     return p
 
 
@@ -949,6 +957,63 @@ def cmd_urlvar(args):
     print(f"# {len(cands)} 个候选，从最可能的开始试（404 = 这条不对，200/302 = 进关）")
     for u in cands:
         print(u)
+
+
+def cmd_hashcheck(args):
+    """`commit-reveal` 式防伪：页面先公布「还没播出的内容」的哈希，播完再公布原文。
+
+    这不是谜题，是凭证。把原文算一遍，和对方公布的串比前几位就够了：
+    对上 = 作者没改稿；对不上 = 要么原文不对，要么公布的是另一个版本的文本
+    （换行、空格、编码不同都会变，所以先把文本原样保存下来再算）。
+    """
+    import hashlib
+
+    data = read_input(args).encode("utf-8")
+    algos = [args.algo] if args.algo else ["md5", "sha1", "sha256", "sha512"]
+
+    digests = {}
+    for a in algos:
+        h = hashlib.new(a, data)
+        digests[a] = {
+            "hex": h.hexdigest(),
+            "b64": base64.b64encode(h.digest()).decode("ascii").rstrip("="),
+        }
+
+    expect = re.sub(r"[\s:\-]", "", (args.expect or "")).lower()
+    matched = None
+    if expect:
+        for a, d in digests.items():
+            for form in (d["hex"], d["b64"].lower()):
+                if form.startswith(expect) or expect.startswith(form):
+                    matched = a
+                    break
+            if matched:
+                break
+
+    if args.json:
+        print(json.dumps({
+            "bytes": len(data),
+            "expect": expect or None,
+            "matched_algo": matched,
+            "digests": digests,
+        }, ensure_ascii=False, indent=2))
+        return
+
+    print(f"# 输入 {len(data)} 字节（UTF-8；换行/空格不同结果就不同，先原样保存再算）")
+    for a, d in digests.items():
+        mark = "  <== 命中" if a == matched else ""
+        print(f"{a:6}  {d['hex']}{mark}")
+        print(f"        base64: {d['b64']}")
+    if expect:
+        if matched:
+            print(f"\n# 对上 {matched}。判定：这份原文与公布承诺一致，作者没有事后改稿。")
+        else:
+            print("\n# 四种算法、两种编码都没对上。先核对三件事：")
+            print("#   1. 原文是不是逐字节一致（末尾换行、全角空格、CRLF 都会变）")
+            print("#   2. 公布的那串是不是被截断或转成大写/带分隔符（本命令已忽略 : - 空格）")
+            print("#   3. 有没有可能公布的是另一个版本，或算法不是这四种（试 --algo）")
+    else:
+        print("\n# 没给 --expect：以上是这份原文的指纹，拿去和公布值比即可。")
 
 
 def cmd_a1z26(args):

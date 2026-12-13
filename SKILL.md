@@ -1,6 +1,6 @@
 ---
 name: puzzle-helper
-description: 解谜与密码分析助手，覆盖 ARG / 预热解谜 / Puzzle Hunt / CTF 密码题 / 隐写分析。当用户给出一段看不懂的字符串、一张可疑图片、一段音频、一个网页谜题、一个游戏内彩蛋或隐藏关卡，或直接询问某段密码/编码怎么解、某个 ARG 是怎么设计的、想自己出一道谜题时使用。也适用于"这串字符是什么""这个网址 /next 是什么意思""帮我解开这关"这类没有明确术语但本质是解谜的请求。提供七层定位法、74 种手法识别表、56 条真实案例经验、可直接运行的解码脚本。
+description: 解谜与密码分析助手，覆盖 ARG / 预热解谜 / Puzzle Hunt / CTF 密码题 / 隐写分析。当用户给出一段看不懂的字符串、一张可疑图片、一段音频、一个网页谜题、一个游戏内彩蛋或隐藏关卡，或直接询问某段密码/编码怎么解、某个 ARG 是怎么设计的、想自己出一道谜题时使用。也适用于"这串字符是什么""这个网址 /next 是什么意思""帮我解开这关"这类没有明确术语但本质是解谜的请求。提供七层定位法、79 种手法识别表、56 条真实案例经验、可直接运行的解码脚本。
 agent_created: true
 ---
 
@@ -54,7 +54,7 @@ python <skill_dir>/scripts/puzzle_tool.py urlvar "https://site.com/a/19890204" h
 | 情况 | 读哪个文件 |
 |---|---|
 | 不知道该往哪想、卡住了 | `references/layers.md`（决策树 + 每层检查清单） |
-| 认出了大概类型，要具体解法 | `references/ciphers.md`（74 种手法的识别特征 / 解法 / 陷阱） |
+| 认出了大概类型，要具体解法 | `references/ciphers.md`（79 种手法的识别特征 / 解法 / 陷阱） |
 | 想找"有没有类似案例"、判断难度与套路 | `references/cases.md`（56 案例统计 + 5 条经典链条） |
 | 要教用户怎么解、怎么设计、怎么给提示 | `references/methodology.md`（方法论 + 提示分层 + 输出规范） |
 
@@ -101,6 +101,7 @@ python <skill_dir>/scripts/puzzle_tool.py urlvar "https://site.com/a/19890204" h
 | `meta file.png` | 文件体检：magic 偏移（找 polyglot）、zlib 流、strings、EXIF |
 | `urlvar <链接> <答案>` | 拼 URL 的候选变体（大小写 / 尾斜杠 / 扩展名 / 替换或追加） |
 | `snapshot site.com --year 1999` | 查 Wayback 历史快照——题面说「这页不存在 / 已删除」时先查时间维度 |
+| `hashcheck "..." --expect 3a7bd3e2` | 校验内容哈希承诺：先公布的 hash 是不是这份原文的（防「作者事后改稿」） |
 | `fft img.png -o spec.png` | 图像频域对数幅度谱（需 `pip install numpy pillow`） |
 
 缺 numpy/Pillow 时脚本会打印安装命令而不是报错崩掉。若用户环境无法装包，改用在线工具：dcode.fr、CyberChef、StegSolve、Audacity。
