@@ -102,6 +102,7 @@ python <skill_dir>/scripts/puzzle_tool.py urlvar "https://site.com/a/19890204" h
 | `urlvar <链接> <答案>` | 拼 URL 的候选变体（大小写 / 尾斜杠 / 扩展名 / 替换或追加） |
 | `snapshot site.com --year 1999` | 查 Wayback 历史快照——题面说「这页不存在 / 已删除」时先查时间维度 |
 | `hashcheck "..." --expect 3a7bd3e2` | 校验内容哈希承诺：先公布的 hash 是不是这份原文的（防「作者事后改稿」） |
+| `seqgap "23,29,31,37,43,47,53,59"` | 数列补全：一组编号/文件名像质数、平方、2 的幂却缺一项时，找缺的那个 |
 | `fft img.png -o spec.png` | 图像频域对数幅度谱（需 `pip install numpy pillow`） |
 
 缺 numpy/Pillow 时脚本会打印安装命令而不是报错崩掉。若用户环境无法装包，改用在线工具：dcode.fr、CyberChef、StegSolve、Audacity。

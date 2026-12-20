@@ -22,6 +22,7 @@ puzzle_tool.py -- puzzle-helper 的本地解谜工具箱
   python puzzle_tool.py xor "wordA" "wordB"
   python puzzle_tool.py snapshot site.com --year 1999
   python puzzle_tool.py hashcheck "原文" --expect 3a7bd3e2
+  python puzzle_tool.py seqgap "23,29,31,37,43,47,53,59"
   python puzzle_tool.py fft blackhole.png -o spectrum.png
 
 所有子命令都支持 `-f FILE` 从文件读入，`--json` 输出结构化结果。
@@ -679,6 +680,12 @@ def analyse(s):
                     "四位数成组，可能是汉字四角号码或 Unicode 码点", "查四角号码表，或按 U+XXXX 解")
             if all(1 <= n <= 26 for n in nums) and len(nums) >= 5:
                 add("A1Z26", "L2", "高", "数字均在 1–26", "逐个数映射回字母")
+            if len(nums) >= 4 and len(set(nums)) == len(nums):
+                _mm = _seqgap_matches(sorted(set(nums)))
+                if _mm and _mm[0]["missing"] and _mm[0]["family"] != "arithmetic":
+                    add("数列缺项（文件名/编号）", "L3", "中",
+                        f"这组数属于「{_mm[0]['label']}」，范围内缺 {len(_mm[0]['missing'])} 项",
+                        f'puzzle_tool.py seqgap "{",".join(map(str, nums))}"')
         add("日期/坐标/编号", "L3", "低",
             "纯数字也可能是 190410 这类日期（对应一张新闻照片）或经纬度",
             "先数位数，再查这个数字在现实里指什么")
@@ -837,7 +844,116 @@ def build_parser():
                     choices=["md5", "sha1", "sha256", "sha512"],
                     help="只算某一种（默认四种都算）")
 
+    sp = add("seqgap", cmd_seqgap,
+             "数列补全：一组编号/文件名像质数、平方、2 的幂却缺一项时，找缺的那个",
+             with_file=False)
+    sp.add_argument("numbers", nargs="+",
+                    help="已知数字，用空格或逗号分隔，如 23,29,31,37,43,47,53,59")
+
     return p
+
+
+def _sieve(n):
+    if n < 2:
+        return []
+    bs = bytearray(b"\x01") * (n + 1)
+    bs[0:2] = b"\x00\x00"
+    for i in range(2, int(n ** 0.5) + 1):
+        if bs[i]:
+            bs[i * i:n + 1:i] = b"\x00" * (((n - i * i) // i) + 1)
+    return [i for i in range(n + 1) if bs[i]]
+
+
+def _seqgap_matches(nums):
+    """一组整数属于哪些常见数列，以及范围内缺了哪些项。"""
+    lo, hi = nums[0], nums[-1]
+    span = max(hi - lo, 10)
+    limit = hi + max(100, span * 2)
+
+    fams = []  # (id, 中文名, set_of_members_up_to_limit)
+    primes = _sieve(max(limit, 100))
+    fams.append(("primes", "质数", set(primes)))
+
+    sq = {i * i for i in range(0, int(limit ** 0.5) + 2)}
+    fams.append(("squares", "平方数", sq))
+
+    cu = {i ** 3 for i in range(0, int(limit ** (1 / 3)) + 3)}
+    fams.append(("cubes", "立方数", cu))
+
+    fams.append(("pow2", "2 的幂", {2 ** i for i in range(0, limit.bit_length() + 1)}))
+
+    tri = {i * (i + 1) // 2 for i in range(2, int((2 * limit) ** 0.5) + 4)}
+    fams.append(("triangular", "三角数", tri))
+
+    fib = {0, 1}
+    a, b = 1, 2
+    while b <= limit:
+        fib.add(b)
+        a, b = b, a + b
+    fams.append(("fibonacci", "斐波那契数", fib))
+
+    # 等差数列：用相邻差的最大公约数当步长（任意 3 个数都能套一个等差，标成低置信）
+    diffs = [nums[i + 1] - nums[i] for i in range(len(nums) - 1)]
+    step = 0
+    for d in diffs:
+        step = math.gcd(step, d)
+    if len(nums) >= 3 and step > 1:
+        ap = {n for n in range(lo - step * 3, hi + step * 4, step) if n >= 0}
+        fams.append(("arithmetic", f"等差数列（步长 {step}）", ap))
+
+    matches = []
+    for fid, label, members in fams:
+        if not all(n in members for n in nums):
+            continue
+        missing = sorted(m for m in members if lo < m < hi and m not in nums)
+        expected = sorted(m for m in members if lo <= m <= hi)
+        above = sorted(m for m in members if m > hi)
+        below = sorted(m for m in members if m < lo)
+        matches.append({
+            "family": fid,
+            "label": label,
+            "missing": missing,
+            "expected": expected,
+            "next": above[0] if above else None,
+            "prev": below[-1] if below else None,
+        })
+    # 有缺项的排前面；等差数列永远能套，放最后
+    matches.sort(key=lambda m: (m["family"] == "arithmetic", 0 if m["missing"] else 1, len(m["missing"])))
+    return matches
+
+
+def cmd_seqgap(args):
+    """编号/文件名常是某个数列的子集：缺的那一项就是答案或入口。
+
+    燕云十六声用 8 位二进制素数当文件名，8 个文件里故意缺 41——把已知项写出来，
+    看它属于哪条数列、范围内缺谁，比逐项盯二进制快得多。
+    """
+    raw = re.findall(r"\d+", " ".join(args.numbers))
+    nums = sorted({int(x) for x in raw})
+    if len(nums) < 2:
+        print("# 至少给两个数字（逗号或空格分隔），例如 23,29,31,37,43,47,53,59")
+        return
+    matches = _seqgap_matches(nums)
+
+    if args.json:
+        print(json.dumps({"input": nums, "matches": matches}, ensure_ascii=False, indent=2))
+        return
+
+    print(f"# 输入 {len(nums)} 个数：{', '.join(map(str, nums))}")
+    if not matches:
+        print("# 没命中常见数列（质数 / 平方 / 立方 / 2 的幂 / 三角数 / 斐波那契 / 等差）。")
+        print("# 下一步：确认它们是不是同一进制下的字符串、某个表里的序号，或补上前后项再看。")
+        return
+    for m in matches[:4]:
+        tag = "  （低置信）" if m["family"] == "arithmetic" else ""
+        if m["missing"]:
+            miss = ", ".join(map(str, m["missing"]))
+            print(f"\n[{m['label']}]{tag}  范围内缺 {len(m['missing'])} 项：{miss}")
+            print("    完整应是：" + " ".join(map(str, m["expected"])))
+            print(f"    前一项 {m['prev']} / 下一项 {m['next']}")
+        else:
+            print(f"\n[{m['label']}]{tag}  范围内连续，不缺项；下一项是 {m['next']}（前一项 {m['prev']}）")
+    print("\n# 缺项代回文件名/编号所在的位置，再进下一层（常是题号、曲号或下一关入口）。")
 
 
 def cmd_snapshot(args):
